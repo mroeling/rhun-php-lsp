@@ -1,0 +1,78 @@
+ext=rhun-php-lsp state=running
+side=right prio=0 owner=mroeling/rhun-php-lsp item=_v1 text=PHPantom tooltip= command= shown=1 at=X,Y,W,H
+7 9 7 13 warning mroeling/rhun-php-lsp phpantom Method App\Greeter::nope() not found
+8 5 8 17 error mroeling/rhun-php-lsp phpantom Function undefined_fn() not found
+errors=1 warnings=1
+card=shown kind=pointer line=6 col=15 focused=0 waiting=0 range=5
+section ext mroeling/rhun-php-lsp: Says hi.\n\n```php\n<?php\nnamespace App;\nclass Greeter {\n    public function greet(string $name): string;\n}\n```
+tabs=2 active=Greeter.php line=4 col=1 sel=0 dirty=0 lang=PHP focus=0 theme=rhun-dark
+set=1/1 kind=references cur=-1 title=2 references to greet
+row 0 y=Y d=0 open id=f#1 label=#1 badge=1 icon=3
+row 1 y=Y d=1 leaf id=#16:14-6:19 label=6:14  echo $g->greet("x");
+row 2 y=Y d=0 open id=f#2 label=#2 badge=1 icon=3
+row 3 y=Y d=1 leaf id=#26:21-6:26 label=6:21  public function greet(string $name): string { return "héllo " . $name; }
+choose=Go to symbol
+field=
+> main
+complete open=0 items=0 shown=0 sel=0 labels=
+signature open=1 from=1 to=13 text=(string $name): string
+complete open=2 items=1 shown=1 sel=0 labels=greet($name)
+selected label=greet($name) detail=string doc=Says hi.\n\n```php\n<?php\nnamespace App;\nclass Greeter {\n    public function greet(string $name): string;\n}\n``` resolved=1 replace=0 commit= suffix= deprecated=0 waiting=0
+signature open=0 from=1 to=13 text=
+tabs=2 active=main.php line=7 col=20 sel=5 dirty=1 lang=PHP focus=0 theme=rhun-dark
+<?php
+namespace App;
+
+function main(): void {
+    $g = new Greeter();
+    echo $g->greet("x");
+    $g->greet("a");
+    $g->nope();
+    undefined_fn();
+}
+
+<eod>
+8 9 8 13 warning mroeling/rhun-php-lsp phpantom Method App\Greeter::nope() not found
+9 5 9 17 error mroeling/rhun-php-lsp phpantom Function undefined_fn() not found
+errors=1 warnings=1
+<?php
+namespace App;
+
+function main(): void {
+    $greeter = new Greeter();
+    echo $greeter->greet("x");
+    $greeter->greet("a");
+    $greeter->nope();
+    undefined_fn();
+}
+
+<eod>
+<?php
+
+namespace App;
+
+function main(): void
+{
+    $greeter = new Greeter();
+    echo $greeter->greet('x');
+    $greeter->greet('a');
+    $greeter->nope();
+    undefined_fn();
+}
+
+<eod>
+complete open=2 items=1 shown=1 sel=0 labels=Greeter
+selected label=Greeter detail=App\Greeter doc=```php\n<?php\nnamespace App;\nclass Greeter\n``` resolved=1 replace=0 commit= suffix= deprecated=0 waiting=0
+signature open=0 from=1 to=13 text=
+<?php
+namespace Other;
+
+use App\Greeter;
+
+$x = new Greeter()
+<eod>
+side=right prio=0 owner=mroeling/rhun-php-lsp item=_v1 text=PHPantom tooltip= command= shown=1 at=X,Y,W,H
+10 15 10 19 warning mroeling/rhun-php-lsp phpantom Method App\Greeter::nope() not found
+11 5 11 17 error mroeling/rhun-php-lsp phpantom Function undefined_fn() not found
+errors=1 warnings=1
+mroeling/rhun-php-lsp state=running pid=PID cmds=rhun-php-lsp.restart confined=1 status=PHPantom

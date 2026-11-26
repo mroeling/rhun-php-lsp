@@ -1,0 +1,129 @@
+# Run with: rhun PROJECT --headless 1000x600 --extensions DIR --script tests/basic.txt
+# where DIR/mroeling/rhun-php-lsp holds extension.ini and bin/ with the extension and
+# phpantom_lsp, and PROJECT is a copy of tests/proj (tests/run.sh sets that up). Every print-*
+# line's output is compared by tests/run.sh with tests/basic.expected.
+wait 100
+open proj/src/main.php
+wait-ext rhun-php-lsp running
+wait 4000
+# the server is up and its diagnostics are marks
+print-status
+print-marks
+# the hover card: the method's documentation and signature, Markdown
+hover-at 6 15
+wait 1500
+print-hover-card
+# Go to Definition on Greeter opens the class's file, which was not open
+key ctrl+Home
+key Down
+key Down
+key Down
+key Down
+key End
+key Left
+key Left
+key Left
+key Left
+key F12
+wait 1500
+print-state
+open proj/src/main.php
+# Find All References on greet: the declaration in the other file and the call
+key ctrl+Home
+key Down
+key Down
+key Down
+key Down
+key Down
+key End
+key Left
+key Left
+key Left
+key Left
+key Left
+key Left
+key Left
+key shift+F12
+wait 2000
+print-results
+# Go to Symbol in File (the editor has the focus again)
+open proj/src/main.php
+key ctrl+r
+wait 1000
+print-palette
+key Escape
+# signature help inside a call, with the active parameter
+key ctrl+Home
+key Down
+key Down
+key Down
+key Down
+key Down
+key End
+key Left
+key Left
+key Left
+key ctrl+shift+space
+wait 1000
+print-complete
+key Escape
+# completion after ->, resolved with its documentation; the call's argument is a snippet field
+# (selected, 5 bytes) that typing replaces, and Tab leaves it
+key ctrl+Home
+key Down
+key Down
+key Down
+key Down
+key Down
+key End
+key Return
+type $g->gr
+wait 300
+key ctrl+space
+wait 1500
+print-complete
+key Return
+wait 600
+print-state
+type "a"
+key Tab
+type ;
+wait 2500
+print-doc
+print-marks
+# Rename Symbol on $g: the server keeps the $
+key ctrl+Home
+key Down
+key Down
+key Down
+key Down
+key Home
+key ctrl+Right
+key ctrl+Right
+key F2
+wait 500
+type greeter
+key Return
+wait 2000
+print-doc
+# Format Document
+key shift+alt+f
+wait 2000
+print-doc
+# a class from another namespace: completion inserts the call and the `use` import with it
+open proj/other.php
+wait 1000
+key ctrl+End
+key ctrl+space
+wait 1500
+print-complete
+key Return
+wait 600
+print-doc
+open proj/src/main.php
+# Restart PHP Language Server: a new server, the marks again
+cmd rhun-php-lsp.restart
+wait 4000
+print-status
+print-marks
+print-extensions

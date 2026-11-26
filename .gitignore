@@ -1,0 +1,4 @@
+target/
+dist/
+# the build and the bundled phpantom_lsp.gz (tools/fetch-phpantom.sh) for Link a Folder
+bin/
