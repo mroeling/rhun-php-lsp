@@ -517,7 +517,12 @@ impl Prepare {
                 self.stop(group, parent, |p| p.out.push_str(&first));
                 close + 2 // past "|}"
             }
-            _ => j + 1, // ${1}
+            Some(b'}') => {
+                // ${1}: an empty tab stop, as $1
+                self.stop(group, parent, |_| {});
+                j + 1
+            }
+            _ => j + 1, // malformed: dropped
         }
     }
 
@@ -734,6 +739,12 @@ mod tests {
         // a variable is its default; a plain $ and a top-level } are text
         let s = prepare_snippet("${TM_FILENAME:file}: $ 5 é}");
         assert_eq!((s.text.as_str(), s.fields.len()), ("file: $ 5 é}", 0));
+
+        // braces without a default are tab stops too
+        let s = prepare_snippet("f(${1}, ${2})${0}");
+        assert_eq!(s.text, "f(, )");
+        assert_eq!(fields(&s), [(1, "", 0), (2, "", 0), (0, "", 0)]);
+        assert!(s.validate().is_ok());
 
         // a mirror inside its own primary gets no field
         let s = prepare_snippet("${1:a $1}");
